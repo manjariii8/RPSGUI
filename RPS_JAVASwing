@@ -1,0 +1,120 @@
+import java.util.Random;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class RpsJS extends JFrame {
+    JButton rockButton,paperButton,scissorButton;
+    JLabel compChoice,compScore,playerScore;
+    int playerPoints=0, compPoints=0;
+    Random random = new Random();
+    public RpsJS(){
+        setTitle("This is RPS Arena");
+        // JButton jButton=new JButton("Play");
+        // jButton.setBounds(150,350,80,40);
+
+        compScore=new JLabel("Computer: 0");
+        compScore.setBounds(60, 0, 250, 50);
+        compScore.setHorizontalAlignment(SwingConstants.CENTER);
+        compScore.setFont(new Font("Dialog",Font.BOLD,26));
+
+        compChoice=new JLabel("?");
+        compChoice.setBounds(120, 70, 120, 50);
+        compChoice.setFont(new Font("Dialog",Font.PLAIN,18));
+        compChoice.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        compChoice.setHorizontalAlignment(SwingConstants.CENTER);
+
+
+        playerScore=new JLabel("Player: 0");
+        playerScore.setBounds(60, 150, 250, 100);
+        playerScore.setHorizontalAlignment(SwingConstants.CENTER);
+        playerScore.setFont(new Font("Dialog",Font.BOLD,26));
+
+        //rock button
+        rockButton=new JButton("Rock");
+        rockButton.setBounds(20, 250, 100, 40);
+        rockButton.setFont(new Font("Dialog",Font.PLAIN,15));
+
+        //paper button
+        paperButton=new JButton("Paper");
+        paperButton.setBounds(140, 250, 100, 40);
+        paperButton.setFont(new Font("Dialog",Font.PLAIN,15));
+        
+        //scissor button
+        scissorButton=new JButton("Scissors");
+        scissorButton.setBounds(260, 250, 100, 40);
+        scissorButton.setFont(new Font("Dialog",Font.PLAIN,15));
+
+        //Add components;
+        add(compScore);
+        add(compChoice);
+        add(playerScore);
+        add(rockButton);
+        add(paperButton);
+        add(scissorButton);
+
+        //Button actions
+        rockButton.addActionListener(e->playRound(0));
+        paperButton.addActionListener(e->playRound(1));
+        scissorButton.addActionListener(e->playRound(2));
+
+        setLayout(null);
+        setSize(400,450);
+        setVisible(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+    //Play one round
+    private void playRound(int playerMove){
+        int compMove=random.nextInt(3);
+        String[] moves={"Rock","Paper","Scissors"};
+        compChoice.setText(moves[compMove]);
+
+        String result;
+        if(playerMove==compMove){
+            result="It's a Tie!";
+        }else if((playerMove==0 &&compMove==2)||
+        (playerMove==1&& compMove==0)||(playerMove==2&& compMove==1)){
+            result="You Win!";
+            playerPoints++;
+        }
+        else{
+            result="Computer Wins!";
+            compPoints++;
+        }
+
+        //Update scores
+        playerScore.setText("Player: "+playerPoints);
+        compScore.setText("Computer: "+compPoints);
+
+        showDialog(result);
+
+    }
+//display a message dialog which will show the winner and atry again button to play again
+        private void showDialog(String message){
+            JDialog resultDialog=new JDialog(this,"Result",true);
+            resultDialog.setSize(250,150);
+            resultDialog.setLayout(new BorderLayout());
+
+            //message label
+            JLabel resultLabel=new JLabel(message,SwingConstants.CENTER);
+            resultLabel.setFont(new Font("Dialog",Font.BOLD,18));
+            resultDialog.add(resultLabel,BorderLayout.CENTER);
+
+            //try again label
+            JButton tryAgainButton=new JButton("Try Again?");
+            tryAgainButton.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                   resultDialog.dispose();
+                }
+            });
+            resultDialog.add(tryAgainButton,BorderLayout.SOUTH);
+            resultDialog.setLocationRelativeTo(this);
+            resultDialog.setVisible(true);
+        }  
+
+
+    public static void main(String[] args) {
+        RpsJS js=new RpsJS();
+    }
+}
